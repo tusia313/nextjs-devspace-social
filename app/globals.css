@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Kolory Chamberlain Coffee dostępne jako klasy Tailwinda (np. bg-page, text-ink, bg-brand) */
+  --color-page: #e7eef2;          /* chłodny mleczno-błękitny papier */
+  --color-surface: #ffffff;       /* czyste białe karty, nawigacja, stopka */
+  --color-ink: #0b1b2b;           /* ciemny atramentowy granat */
+  --color-ink-muted: #526273;     /* stonowany opisowy tekst */
+  --color-brand: #24562b;         /* butelkowa zieleń na główne CTA */
+  --color-brand-hover: #1b4321;
+  --color-accent: #f5b942;        /* złoty akcent */
+  --color-border-subtle: #cfd9e0;
+
+  /* Fonty z next/font/google dostępne jako font-serif i font-sans */
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Szeryfowe nagłówki w stylu Chamberlain Coffee */
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Dostępność (a11y / WCAG) — wyraźny focus ring przy nawigacji klawiaturą */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Gotowe komponenty w stylu Chamberlain Coffee */
+@layer components {
+  .coffee-card {
+    @apply relative flex flex-col items-center rounded-[20px] bg-surface p-6 text-center shadow-[0_4px_20px_rgba(11,27,43,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(11,27,43,0.08)];
+  }
+
+  .card-badge {
+    @apply absolute top-3.5 left-3.5 rounded-full bg-ink px-2.5 py-1 text-[11px] font-bold text-white;
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-brand-hover hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-[1.5px] border-ink bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-page;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border-[1.5px] border-ink-muted bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand;
+  }
 }
